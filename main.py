@@ -18,6 +18,10 @@ JOKE = (
 
 
 def main() -> None:
+    # Kit gate: exactly one line, 1-200 UTF-8 characters, not only whitespace.
+    assert "\n" not in JOKE.strip(), "joke must be a single line"
+    assert 1 <= len(JOKE) <= 200, "joke must be 1-200 characters"
+    assert JOKE.strip(), "joke must not be only whitespace"
     output_path = "/output/entry.txt"
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:
